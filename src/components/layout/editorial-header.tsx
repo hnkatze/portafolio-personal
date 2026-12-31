@@ -64,7 +64,7 @@ export function EditorialHeader() {
             href="#contact"
             className="text-label-mono inline-flex items-center gap-1 text-text-primary hover:opacity-70 transition-opacity"
           >
-            {lang === 'en' ? 'BOOK A CALL' : 'AGENDAR'}{' '}
+            {lang === 'en' ? "LET'S TALK" : 'HABLEMOS'}{' '}
             <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -75,7 +75,7 @@ export function EditorialHeader() {
         <span className="text-label-mono text-text-muted hidden md:inline">
           FULL-STACK ENGINEER
         </span>
-        <span className="text-label-mono text-text-muted">EST. 2020</span>
+        <span className="text-label-mono text-text-muted">EST. 2021</span>
       </div>
     </header>
   );

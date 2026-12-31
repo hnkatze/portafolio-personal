@@ -204,7 +204,7 @@ export function ProjectsSection({ projects, lang }: ProjectsSectionProps) {
                 </div>
                 <span className="shrink-0 border border-border-hairline bg-canvas-subtle px-xs py-2xs text-label-mono text-text-muted">
                   {String(group.items.length).padStart(2, '0')}{' '}
-                  {lang === 'en' ? 'ITEMS' : 'ITEMS'}
+                  {lang === 'en' ? 'ITEMS' : 'ÍTEMS'}
                 </span>
               </div>
 

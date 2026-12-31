@@ -281,9 +281,7 @@ export function SkillsSection({ skills, lang }: SkillsSectionProps) {
                     </h3>
                   </div>
                   <span className="shrink-0 border border-border-hairline bg-canvas-subtle px-xs py-2xs text-label-mono text-text-muted">
-                    {lang === 'en'
-                      ? `DOM: ${String(items.length).padStart(2, '0')} ITEMS`
-                      : `DOM: ${String(items.length).padStart(2, '0')} ITEMS`}
+                    {`${String(items.length).padStart(2, '0')} ${lang === 'en' ? 'ITEMS' : 'ÍTEMS'}`}
                   </span>
                 </div>
 
@@ -433,7 +431,7 @@ export function SkillsSection({ skills, lang }: SkillsSectionProps) {
                   </h3>
                 </div>
                 <span className="shrink-0 border border-border-hairline bg-canvas-subtle px-xs py-2xs text-label-mono text-text-muted">
-                  {`DOM: ${String(tools.length).padStart(2, '0')} ITEMS`}
+                  {`${String(tools.length).padStart(2, '0')} ${lang === 'en' ? 'ITEMS' : 'ÍTEMS'}`}
                 </span>
               </div>
 

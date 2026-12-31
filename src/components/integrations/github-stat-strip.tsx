@@ -26,18 +26,24 @@ interface RawRepo {
 }
 
 interface ComputedStats {
-  totalRepos: number;
-  totalStars: number;
-  followers: number;
+  totalRepos: number | null;
+  totalStars: number | null;
+  followers: number | null;
   primaryLang: string;
 }
 
+// When the GitHub API fails (rate limit, no token, outage) show a dash
+// instead of fake zeros.
 const FALLBACK: ComputedStats = {
-  totalRepos: 0,
-  totalStars: 0,
-  followers: 0,
+  totalRepos: null,
+  totalStars: null,
+  followers: null,
   primaryLang: '—',
 };
+
+function countOrDash(value: number | null, duration: number) {
+  return value === null ? <span>—</span> : <CountUp to={value} duration={duration} />;
+}
 
 async function fetchStats(username: string): Promise<ComputedStats> {
   const headers: HeadersInit = { Accept: 'application/vnd.github+json' };
@@ -101,13 +107,13 @@ export async function GitHubStatStrip({ username, lang = 'en' }: GitHubStatStrip
   return (
     <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-b border-border-hairline py-10">
       <Metric
-        value={<CountUp to={stats.totalRepos} duration={1.4} />}
+        value={countOrDash(stats.totalRepos, 1.4)}
         labelEn={labels.repos.en}
         labelEs={labels.repos.es}
         lang={lang}
       />
       <Metric
-        value={<CountUp to={stats.totalStars} duration={1.6} />}
+        value={countOrDash(stats.totalStars, 1.6)}
         labelEn={labels.stars.en}
         labelEs={labels.stars.es}
         lang={lang}
@@ -119,7 +125,7 @@ export async function GitHubStatStrip({ username, lang = 'en' }: GitHubStatStrip
         lang={lang}
       />
       <Metric
-        value={<CountUp to={stats.followers} duration={1.2} />}
+        value={countOrDash(stats.followers, 1.2)}
         labelEn={labels.followers.en}
         labelEs={labels.followers.es}
         lang={lang}
