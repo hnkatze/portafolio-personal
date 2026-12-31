@@ -279,14 +279,14 @@ export function HeroSection({ data, lang }: HeroSectionProps) {
       {/* Metric telemetry matrix */}
       <div className="border-y border-border-hairline bg-canvas-subtle">
         <div className="grid grid-cols-2 divide-border-hairline px-[var(--shell-padding-x)] lg:grid-cols-4 lg:divide-x">
-          {STATS.map((stat) => (
+          {STATS.map((stat, i) => (
             <div
               key={stat.label.en}
               className="flex flex-col justify-between gap-md border-b border-border-hairline py-xl last:border-b-0 lg:border-b-0 lg:px-lg lg:first:pl-0 lg:last:pr-0"
             >
               <div className="flex items-center justify-between">
                 <span className="text-label-index uppercase tracking-widest text-text-muted">
-                  [STAT]
+                  {String(i + 1).padStart(2, '0')} / {String(STATS.length).padStart(2, '0')}
                 </span>
                 <span
                   className={`inline-block h-1.5 w-1.5 ${DOT_CLASS[stat.dot]}`}
