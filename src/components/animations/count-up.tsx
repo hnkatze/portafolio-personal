@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   animate,
   useInView,
@@ -39,10 +39,37 @@ export function CountUp({
   const inView = useInView(ref, { once: true, amount: 0.5 });
 
   const motionValue = useMotionValue(from);
-  const [display, setDisplay] = useState<number>(from);
+  // Start from the real value so the server HTML (crawlers, link previews,
+  // no-JS visitors, the first paint before hydration) never shows "0".
+  const [display, setDisplay] = useState<number>(to);
+  const checked = useRef(false);
+  const armed = useRef(false);
+
+  // Before the first client paint: if the counter is still off screen, reset
+  // it to `from` so it counts up when it scrolls in. If it is already visible,
+  // leave the real value in place (resetting it would flash to 0).
+  useLayoutEffect(() => {
+    if (checked.current) {
+      return;
+    }
+    checked.current = true;
+
+    const el = ref.current;
+    if (shouldReduceMotion || !el) {
+      return;
+    }
+
+    const rect = el.getBoundingClientRect();
+    const visible = rect.top < window.innerHeight && rect.bottom > 0;
+    if (!visible) {
+      armed.current = true;
+      motionValue.set(from);
+      setDisplay(from);
+    }
+  }, [shouldReduceMotion, from, motionValue]);
 
   useEffect(() => {
-    if (!inView) {
+    if (!inView || !armed.current) {
       return;
     }
 
