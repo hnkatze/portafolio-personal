@@ -95,7 +95,7 @@ Soluciones web end-to-end para clientes internacionales: frontend (React, Next.j
 - Taller Gerardito — taller automotriz, reservas por WhatsApp (Astro).
 - Taller Los Camilos — taller de soldadura/metalurgia (Astro).
 - Scrunshes HN — landing social-commerce (Next.js).
-- Portfolio — portafolio personal, Astro SSG con GSAP.
+- Portfolio — portafolio personal, Next.js 16 con Motion.
 
 **Privados** (bajo NDA/confidencialidad de cliente, sin repo/URL pública)
 - 10+ proyectos privados entregados: apps móviles, sitios web, APIs, servidores MCP, y automatizaciones con n8n/Zapier.

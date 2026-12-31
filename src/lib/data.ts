@@ -304,12 +304,12 @@ export const projects: Project[] = [
   {
     title: 'Portfolio',
     description: {
-      es: 'Mi portafolio personal — experiencia de scroll interactiva con parallax GSAP, integración de GitHub en tiempo real, CV bilingüe con exportación a PDF y formulario de contacto. Zero framework JS — puro Astro SSG.',
-      en: 'My personal portfolio — interactive scroll experience with GSAP parallax, real-time GitHub integration, bilingual CV with PDF export, and contact form. Zero framework JS — pure Astro SSG.',
+      es: 'Mi portafolio personal — experiencia de scroll editorial con animaciones de Motion y scroll suave con Lenis, integración de GitHub en tiempo real, CV bilingüe con exportación a PDF y formulario de contacto. Hecho con Next.js 16 y React 19.',
+      en: 'My personal portfolio — editorial scroll experience with Motion animations and Lenis smooth scrolling, real-time GitHub integration, bilingual CV with PDF export, and contact form. Built with Next.js 16 and React 19.',
     },
-    technologies: ['Astro', 'TypeScript', 'GSAP', 'Tailwind CSS', 'EmailJS'],
+    technologies: ['Next.js', 'React', 'TypeScript', 'Motion', 'Tailwind CSS', 'EmailJS'],
     projectUrl: 'https://camilohenriquez.com',
-    repoUrl: 'https://github.com/hnkatze/portafolio-',
+    repoUrl: 'https://github.com/hnkatze/portafolio-personal',
   },
 ];
 
