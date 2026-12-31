@@ -75,7 +75,7 @@ export function EditorialHeader() {
         <span className="text-label-mono text-text-muted hidden md:inline">
           FULL-STACK ENGINEER
         </span>
-        <span className="text-label-mono text-text-muted">EST. 2020</span>
+        <span className="text-label-mono text-text-muted">EST. 2021</span>
       </div>
     </header>
   );

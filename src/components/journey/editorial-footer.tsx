@@ -175,7 +175,7 @@ export function EditorialFooter({ data, lang }: EditorialFooterProps) {
         </div>
 
         <span className="text-label-mono text-text-muted">
-          © {year} CAMILO HENRIQUEZ — EST. 2020
+          © {year} CAMILO HENRIQUEZ — EST. 2021
         </span>
 
         <span
